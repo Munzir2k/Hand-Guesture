@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gesture-control"
+version = "0.1.0"
+description = "Real-time hand gesture desktop control with MediaPipe + PyTorch"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+gesture-collect = "gesture_control.collect:main"
+gesture-train   = "gesture_control.train:main"
+gesture-app     = "gesture_control.app:main"

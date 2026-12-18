@@ -1,0 +1,9 @@
+hand_g/
+gesture/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+data/raw/*.npz
+weights/*.pt
+weights/*.task
+weights/*.onnx

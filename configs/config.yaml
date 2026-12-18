@@ -1,0 +1,56 @@
+# @format
+
+paths:
+    landmarker_model: weights/hand_landmarker.task
+    static_data: data/raw/static.npz
+    dynamic_data: data/raw/dynamic.npz
+    static_weights: weights/static.pt
+    dynamic_weights: weights/dynamic.pt
+
+camera:
+    index: 0 # 0 = default webcam; try 1 if you have an external one
+    width: 640
+    height: 480
+    mirror: true # flip horizontally so it behaves like a mirror
+
+landmarker:
+    num_hands: 2
+    min_detection_confidence: 0.6
+    min_presence_confidence: 0.5
+    min_tracking_confidence: 0.5
+
+gestures:
+    static: [open_palm, fist, point, thumbs_up, peace, none]
+    dynamic: [swipe_left, swipe_right, swipe_up, swipe_down, no_motion]
+    seq_len: 30 # frames per dynamic gesture (~1 s at 30 FPS)
+
+training:
+    val_split: 0.2
+    batch_size: 64
+    lr: 0.001
+    weight_decay: 0.0001
+    label_smoothing: 0.05
+    static_epochs: 60
+    dynamic_epochs: 80
+    seed: 42
+
+postprocess:
+    static_conf: 0.8 # below this, a static prediction counts as "none"
+    dynamic_conf: 0.85
+    vote_window: 7 # majority vote over the last 7 frames...
+    vote_min: 5 # ...gesture must win at least 5 of them
+    cooldown_s: 1.0 # min seconds between two actions
+    motion_threshold: 0.15 # wrist must move 15% of frame width to run the GRU
+    cursor_alpha: 0.3 # cursor smoothing (lower = smoother, laggier)
+    cursor_margin: 0.2 # inner 60% of frame maps to the full screen
+    click_ratio: 0.35 # thumb-to-knuckle distance / palm size to count as a click
+
+actions:
+    open_palm: { type: press, key: playpause }
+    fist: { type: press, key: volumemute }
+    thumbs_up: { type: press, key: volumeup }
+    peace: { type: hotkey, keys: [win, printscreen] }
+    swipe_left: { type: press, key: left }
+    swipe_right: { type: press, key: right }
+    swipe_up: { type: scroll, amount: 400 }
+    swipe_down: { type: scroll, amount: -400 }
