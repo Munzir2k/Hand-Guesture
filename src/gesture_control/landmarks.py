@@ -10,6 +10,7 @@ from gesture_control.config import load_config
 HAND_CONNECTIONS = [(c.start, c.end)
                     for c in vision.HandLandmarksConnections.HAND_CONNECTIONS]
 WRIST, MIDDLE_MCP = 0, 9
+SWAP = {"Left": "Right", "Right": "Left"}                  # FIX
 
 
 class HandTracker:
@@ -24,6 +25,7 @@ class HandTracker:
             min_tracking_confidence=lm["min_tracking_confidence"],
         )
         self.landmarker = vision.HandLandmarker.create_from_options(options)
+        self.mirror = cfg["camera"]["mirror"]                  # FIX
         self._t0 = time.perf_counter()
         self._last_ts = -1
 
@@ -38,7 +40,10 @@ class HandTracker:
         hands = []
         for lms, handed in zip(result.hand_landmarks, result.handedness):
             pts = np.array([[p.x, p.y, p.z] for p in lms], dtype=np.float32)
-            hands.append((pts, handed[0].category_name))
+            side = handed[0].category_name
+            if self.mirror:                                    # FIX: flipped frame
+                side = SWAP[side]                              #      flips the label
+            hands.append((pts, side))
         return hands
 
     def detect(self, frame_bgr):
