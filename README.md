@@ -15,6 +15,7 @@ It runs in **real time on a laptop** (about 30 FPS, under 3 ms per model) and ne
 | ✋ Open palm | pose | Play / pause |
 | ✊ Fist | pose | Mute / unmute |
 | 👍 Thumbs up | pose | Volume up |
+| 👎 Thumbs down | pose | Volume down |
 | ✌️ Peace | pose | Screenshot (Win + PrtSc) |
 | ☝️ Point | pose | Cursor mode *(planned)* |
 | 👉 Swipe right / 👈 left | motion | Next / previous slide (→ / ←) |
@@ -57,7 +58,7 @@ The same gesture should look identical wherever the hand is. Each hand goes thro
 After that, only the hand's *shape* is left. That's why a small model is enough.
 
 ### 3. Pose model: StaticNet (MLP)
-`63 → 128 → 64 → 6` with BatchNorm, ReLU and Dropout (about 18k parameters). Training uses:
+`63 → 128 → 64 → 7` with BatchNorm, ReLU and Dropout (about 18k parameters). Training uses:
 - **augmentation:** random rotation of ±15°, scale of ±10% and landmark jitter
 - **label smoothing**, which keeps confidence scores meaningful for thresholding
 - a **leak-free validation split**, where blocks of consecutive frames stay together so near-duplicate frames can't inflate accuracy
@@ -85,7 +86,7 @@ Raw predictions arrive 30 times a second. Five filters turn them into single, de
 
 | Model | Data | Validation accuracy |
 |---|---|---|
-| StaticNet (poses) | 1,200 frames, 6 classes | 100% |
+| StaticNet (poses) | 1,400 frames, 7 classes | _fill in after retraining_ |
 | DynamicNet (swipes) | 260 sequences, 5 classes | 98% |
 
 ![Pose model training](reports/static_training.png)
@@ -192,6 +193,7 @@ postprocess:
 
 actions:
     fist:        { type: press,  key: volumemute }
+    thumbs_down: { type: press,  key: volumedown }
     peace:       { type: hotkey, keys: [win, printscreen] }
     swipe_right: { type: press,  key: right }
     swipe_up:    { type: scroll, amount: 400 }

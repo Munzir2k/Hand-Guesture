@@ -20,7 +20,8 @@ landmarker:
     min_tracking_confidence: 0.5
 
 gestures:
-    static: [open_palm, fist, point, thumbs_up, peace, none]
+    gestures:
+    static: [open_palm, fist, point, thumbs_up, peace, none, thumbs_down]
     dynamic: [swipe_left, swipe_right, swipe_up, swipe_down, no_motion]
     seq_len: 30 # frames per dynamic gesture (~1 s at 30 FPS)
 
@@ -52,6 +53,7 @@ actions:
     open_palm: { type: press, key: playpause }
     fist: { type: press, key: volumemute }
     thumbs_up: { type: press, key: volumeup }
+    thumbs_down: { type: press, key: volumedown }
     peace: { type: hotkey, keys: [win, printscreen] }
     swipe_left: { type: press, key: left }
     swipe_right: { type: press, key: right }

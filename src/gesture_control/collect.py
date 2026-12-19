@@ -21,7 +21,7 @@ def load_existing(path, classes):
         return [], []
     data = np.load(path)
     saved = [str(c) for c in data["classes"]]
-    if saved != classes:
+    if classes[:len(saved)] != saved:          # new classes may only be added at the end
         raise ValueError(f"{path.name} has classes {saved} but config has {classes}. "
                          "Fix the config or rename the old file.")
     return list(data["X"]), list(data["y"])
