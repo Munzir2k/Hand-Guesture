@@ -44,6 +44,9 @@ postprocess:
     cursor_alpha: 0.3 # cursor smoothing (lower = smoother, laggier)
     cursor_margin: 0.2 # inner 60% of frame maps to the full screen
     click_ratio: 0.35 # thumb-to-knuckle distance / palm size to count as a click
+    hold_frames: 15 # a pose must be held ~0.5 s before it fires
+    still_threshold: 0.06 # ...with the wrist moving less than 6 % of the frame
+    control_hand: Right # with 2 hands visible, this one is in control
 
 actions:
     open_palm: { type: press, key: playpause }
